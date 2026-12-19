@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css">
+    <link rel="stylesheet" href="~/lib/font-awesome/css/all.css">
+    <link rel="stylesheet" href="~/css/site.css">
+
+    <style>
+        body {
+            padding-bottom: 80px;
+        }
+
+        .profile-button {
+            padding: 0;
+            border: 0;
+            background: transparent;
+        }
+
+        .avatar {
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav class="navbar navbar-expand-md navbar-dark bg-dark"
+                 aria-label="Главное меню">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">2025-471</a>
+
+                @await Component.InvokeAsync("Menu")
+                <partial name="_UserPartial" />
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        @RenderBody()
+    </main>
+
+    <footer class="fixed-bottom">
+        <div class="container">
+            <nav class="navbar navbar-expand navbar-dark bg-dark"
+                 aria-label="Социальные сети">
+                <div class="navbar-nav ml-auto">
+                    <a class="nav-link" href="https://www.facebook.com/"
+                       aria-label="Facebook">
+                        <i class="fab fa-facebook-f fa-2x"></i>
+                    </a>
+                    <a class="nav-link" href="https://vk.com/"
+                       aria-label="ВКонтакте">
+                        <i class="fab fa-vk fa-2x"></i>
+                    </a>
+                    <a class="nav-link" href="https://twitter.com/"
+                       aria-label="Twitter">
+                        <i class="fab fa-twitter fa-2x"></i>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

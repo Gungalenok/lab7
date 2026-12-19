@@ -1,0 +1,19 @@
+@model IEnumerable<MenuItem>
+
+<div class="navbar-nav">
+    @foreach (var item in Model)
+    {
+        var current = item.Active == "active" ? "true" : null;
+        @if (item.IsPage)
+        {
+            <a class="nav-item nav-link @item.Active" aria-current="@current"
+               asp-area="@item.Area" asp-page="@item.Page">@item.Text</a>
+        }
+        else
+        {
+            <a class="nav-item nav-link @item.Active" aria-current="@current"
+               asp-area="@item.Area" asp-controller="@item.Controller"
+               asp-action="@item.Action">@item.Text</a>
+        }
+    }
+</div>
