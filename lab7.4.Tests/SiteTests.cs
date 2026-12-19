@@ -27,7 +27,7 @@ public class SiteTests(TestSite site) : IClassFixture<TestSite>
     }
 
     [Fact]
-    public async Task Главная_ВыводитСписокИПоляФормы()
+    public async Task HomePage_DisplaysListAndFormFields()
     {
         using var client = site.CreateClient();
         var html = WebUtility.HtmlDecode(await client.GetStringAsync("/"));
@@ -40,7 +40,7 @@ public class SiteTests(TestSite site) : IClassFixture<TestSite>
     }
 
     [Fact]
-    public async Task Форма_ВыбранныйПунктОстаётсяПослеОтправки()
+    public async Task Form_KeepsSelectedItemAfterSubmit()
     {
         using var client = site.CreateClient();
         using var result = await Submit(client, "/", new() { ["item"] = "2" });
@@ -50,7 +50,7 @@ public class SiteTests(TestSite site) : IClassFixture<TestSite>
     }
 
     [Fact]
-    public async Task Гость_ВидитСсылкиНаВходИРегистрациюНоНеКорзину()
+    public async Task Guest_SeesLoginAndRegisterLinksButNoCart()
     {
         using var client = site.CreateClient();
         var html = await client.GetStringAsync("/");
@@ -62,7 +62,7 @@ public class SiteTests(TestSite site) : IClassFixture<TestSite>
     [Theory]
     [InlineData("/Product/UserProducts")]
     [InlineData("/Admin")]
-    public async Task Гость_ПеренаправляетсяНаВход(string path)
+    public async Task Guest_IsRedirectedToLoginForProtectedPages(string path)
     {
         using var client = site.CreateClient();
         using var response = await client.GetAsync(path);
@@ -71,7 +71,7 @@ public class SiteTests(TestSite site) : IClassFixture<TestSite>
     }
 
     [Fact]
-    public async Task Пользователь_ВидитКорзинуИСвоиТоварыНоНеИмеетДоступаВАдминку()
+    public async Task User_CanAccessCartAndProductsButNotAdminPage()
     {
         using var client = site.CreateClient();
         await SignIn(client, "user@mail.ru");
@@ -85,7 +85,7 @@ public class SiteTests(TestSite site) : IClassFixture<TestSite>
     }
 
     [Fact]
-    public async Task Администратор_МожетОткрытьАдминку()
+    public async Task Admin_CanOpenAdminPage()
     {
         using var client = site.CreateClient();
         await SignIn(client, "admin@mail.ru");
@@ -95,7 +95,7 @@ public class SiteTests(TestSite site) : IClassFixture<TestSite>
     }
 
     [Fact]
-    public async Task Регистрация_НовыйПользовательСразуВходитВСистему()
+    public async Task Register_SignsInNewUser()
     {
         using var client = site.CreateClient();
         using var response = await Submit(client, Register, new()
@@ -109,7 +109,7 @@ public class SiteTests(TestSite site) : IClassFixture<TestSite>
     }
 
     [Fact]
-    public async Task Регистрация_ПаролиДолжныСовпадать()
+    public async Task Register_RejectsMismatchedPasswords()
     {
         using var client = site.CreateClient();
         using var response = await Submit(client, Register, new()
@@ -123,7 +123,7 @@ public class SiteTests(TestSite site) : IClassFixture<TestSite>
     }
 
     [Fact]
-    public async Task Выход_ВозвращаетНаУказаннуюСтраницуИЗавершаетСеанс()
+    public async Task Logout_EndsSessionAndRedirectsToReturnUrl()
     {
         using var client = site.CreateClient();
         await SignIn(client, "user@mail.ru");

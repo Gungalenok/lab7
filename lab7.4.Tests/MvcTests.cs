@@ -11,7 +11,7 @@ namespace Lab74.Tests;
 public class MvcTests
 {
     [Fact]
-    public void Index_ПередаётЗаголовокИВариантыСписка()
+    public void Index_ReturnsTitleAndSelectOptions()
     {
         var controller = new HomeController();
         var view = Assert.IsType<ViewResult>(controller.Index(null));
@@ -25,7 +25,7 @@ public class MvcTests
     [InlineData(1)]
     [InlineData(2)]
     [InlineData(3)]
-    public void Submit_СохраняетВыборПриПеренаправлении(int item)
+    public void Submit_PreservesSelectionAfterRedirect(int item)
     {
         var result = new HomeController().Submit(item);
         var redirect = Assert.IsType<RedirectToActionResult>(result);
@@ -42,7 +42,7 @@ public class MvcTests
     [InlineData("product", "", "Каталог")]
     [InlineData(null, "Admin", "Администрирование")]
     [InlineData(null, "Identity", null)]
-    public void Меню_ПодсвечиваетПунктПоМаршруту(string? controller, string area, string? expected)
+    public void Menu_HighlightsItemForCurrentRoute(string? controller, string area, string? expected)
     {
         var menu = new MenuViewComponent();
         var route = new RouteData();
